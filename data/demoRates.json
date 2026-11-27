@@ -37,5 +37,16 @@
       "receipt": false,
       "warning": "The fee changes every month."
     }
-  ]
+  ],
+  "perUsd": {
+    "USD": 1,
+    "ZAR": 18,
+    "MZN": 63.9,
+    "MWK": 1735,
+    "ZMW": 26.5,
+    "KES": 129.5,
+    "TZS": 2600,
+    "BWP": 13.6
+  },
+  "perUsdNote": "Demo exchange rates per 1 US dollar (1 USDT is treated as 1 US dollar). Used when live rates are not available."
 }

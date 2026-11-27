@@ -16,6 +16,7 @@ import { classifyMessage } from '../ai/decision.js';
 import { explainResult } from '../ai/explain.js';
 import { getModelStatus } from '../ai/models.js';
 import { loadProfiles, loadMessages, loadDemoRates } from '../data.js';
+import { getRates, currencies } from '../money/rates.js';
 
 const router = express.Router();
 const profiles = loadProfiles();
@@ -23,6 +24,12 @@ const demoRates = loadDemoRates();
 const providerName = 'Demo Licensed Provider';
 
 // ---------- Status and demo data ----------
+
+// Exchange rates for the currency converter: live when online, demo when offline.
+router.get('/rates', async (request, response) => {
+  const rates = await getRates();
+  response.json({ ...rates, currencies, usdtNote: '1 USDT is treated as 1 US dollar.' });
+});
 
 router.get('/status', (request, response) => {
   const models = getModelStatus();

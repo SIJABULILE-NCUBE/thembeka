@@ -43,6 +43,7 @@ export async function show(screenArea, state) {
     </section>
 
     <button class="btn btn-primary" id="start-send">Send money home</button>
+    <button class="btn btn-secondary" id="open-converter">Currency converter</button>
     <button class="btn btn-secondary" id="open-history">Transaction history</button>
     <button class="btn btn-link" id="open-recipient">Open recipient view (demonstration)</button>
   `;
@@ -53,6 +54,7 @@ export async function show(screenArea, state) {
     state.preparedSend = null;
     goTo(state.kycVerified ? 'cost' : 'kyc');
   });
+  screenArea.querySelector('#open-converter').addEventListener('click', () => goTo('converter'));
   screenArea.querySelector('#open-history').addEventListener('click', () => goTo('history'));
   screenArea.querySelector('#open-recipient').addEventListener('click', () => goTo('recipient'));
 }

@@ -27,6 +27,8 @@ Thembeka starts in South Africa, home to migrants from across the continent, and
 | 4. You approve | Nothing is sent until you tap **Approve and send** | You decide |
 | 5. Recipient confirms | The recipient selects **Confirm receipt**, so the sender knows the funds arrived | Both devices |
 
+**Currency converter:** from the home screen, **Currency converter** shows what an amount is worth in USDT, and what the family receives in rand, metical, kwacha, shilling, pula or US dollars. It uses live rates when the device is online, and fixed demo rates when it is offline. A badge always shows which one you are seeing.
+
 **Who does what:** Thembeka does the **pre-checks** on the device. The **licensed provider** does the **official** ID verification and ongoing monitoring. **You** always make the final decision.
 
 ## How the safety check works
@@ -112,6 +114,7 @@ These screenshots were taken on a Windows 11 laptop with **Wi-Fi switched off**.
 5. Select **Cancel transfer**, start again, and select **Genuine request: school fees**. The result is **Low risk**.
 6. Select **Approve and send**.
 7. Open the recipient view in a second tab and select **Confirm receipt**. The first tab shows **Grandma Moyo has confirmed receipt**.
+8. Go back to the home screen and select **Currency converter**. Type an amount, choose the currencies, and see the value in USDT and in the family's currency.
 
 ## Wallet modes
 
@@ -133,7 +136,7 @@ server.js              starts the app, loads the models once
 src/
   ai/                  QVAC: models, scam search, decision model, explanations
   checks/              code rules: KYC, transfer flags, warning words, combined result
-  money/               cost comparison, wallet, send records
+  money/               cost comparison, wallet, send records, exchange rates
   routes/api.js        the API the screens call
   data.js              loads the demo data
 data/                  fictional profiles, demo messages, scam library, demo rates
@@ -148,24 +151,27 @@ tests/                 rule tests (Node's built-in test runner)
 - ID pre-check with clear Low risk / Review required / High risk results (8 tests)
 - Safety check: all 3 demo messages give the expected result using the code rules alone (14 tests)
 - True-cost comparison maths (4 tests)
+- Currency converter maths and demo rates (5 tests)
 - Full send flow in simulated mode, tested in a browser at phone and laptop sizes
 - Approve button stays locked until warning confirmations are ticked
 - Local AI models load and run through the QVAC SDK 0.22.0
 
 **Known issues and next steps**
 - Testnet sends need the WDK balance and transfer calls completed (`src/money/wallet.js`)
-- Exchange rates are fixed demo rates
+- The cost comparison uses fixed demo rates; the currency converter uses live rates when online
 - Passport details are typed, not scanned
 - Next: **voice**, so users can speak a request and hear the result read aloud, using QVAC's local speech-to-text and text-to-speech models
 - Next: **AI translation into African languages** such as isiZulu, isiNdebele, Shona, Chichewa and Swahili, running offline on the device
 - Next: **pay for essentials directly**, so the sender can buy airtime, mobile data and prepaid electricity for family anywhere in Africa, paid in USDT through licensed partners and checked by the same safety rules
 - Next: **local currencies**, so every amount is shown in the recipient's own currency (for example rand, kwacha, metical, shilling, naira or cedi) with the exchange rate stated clearly before the sender approves
-- Next: **live exchange rates** from licensed providers, replacing the fixed demo rates
+- Next: **exchange rates quoted by licensed providers** for every send, replacing the fixed demo rates in the cost comparison
 - Next: **mobile money cash-out**, so the recipient can receive funds to a mobile money wallet or collect cash from a licensed agent near home
 
 ## Privacy
 
 ID details and messages are processed on the device. Only what the licensed provider needs is shared, and only after the user approves. All people, documents and wallets in this repo are fictional.
+
+Live exchange rates come from [ExchangeRate-API](https://www.exchangerate-api.com) when the device is online. Only the request for rates goes online; no personal details are sent.
 
 ## Tech stack
 

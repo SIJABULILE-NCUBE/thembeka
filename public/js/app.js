@@ -13,8 +13,9 @@ import * as approve from './screens/approve.js';
 import * as sent from './screens/sent.js';
 import * as recipient from './screens/recipient.js';
 import * as history from './screens/history.js';
+import * as converter from './screens/converter.js';
 
-const screens = { home, kyc, cost, scam, approve, sent, recipient, history };
+const screens = { home, kyc, cost, scam, approve, sent, recipient, history, converter };
 
 export const state = {
   demo: null,
