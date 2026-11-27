@@ -16,7 +16,9 @@ import { classifyMessage } from '../ai/decision.js';
 import { explainResult } from '../ai/explain.js';
 import { getModelStatus } from '../ai/models.js';
 import { loadProfiles, loadMessages, loadDemoRates } from '../data.js';
-import { getRates, currencies } from '../money/rates.js';
+import { getRates, currencies, localToUsdCents } from '../money/rates.js';
+import { getCatalogue, findCountry, findProvider, priceInUsdCents, saveQuote, takeQuote, issueVoucher, saveOrder, listOrders } from '../money/essentials.js';
+import { checkEssentials } from '../checks/essentialsCheck.js';
 
 const router = express.Router();
 const profiles = loadProfiles();
@@ -236,6 +238,123 @@ router.get('/history', (request, response) => {
   response.json(readHistory());
 });
 
+// ---------- Airtime and electricity, paid in USDT ----------
+
+router.get('/essentials/catalogue', (request, response) => {
+  response.json(getCatalogue());
+});
+
+router.post('/essentials/quote', async (request, response) => {
+  const { type, countryCode, providerId, account } = request.body;
+  const amountLocal = Number(request.body.amountLocal);
+  const country = findCountry(countryCode);
+
+  if (type !== 'airtime' && type !== 'electricity') {
+    response.status(400).json({ error: 'Please choose airtime or electricity.' });
+    return;
+  }
+  if (!country) {
+    response.status(400).json({ error: 'Please choose a country.' });
+    return;
+  }
+  const provider = findProvider(country, type, providerId);
+  if (!provider) {
+    response.status(400).json({ error: 'Please choose a network.' });
+    return;
+  }
+  if (!(amountLocal > 0)) {
+    response.status(400).json({ error: 'Please enter a valid amount.' });
+    return;
+  }
+
+  const rates = await getRates();
+  const price = priceInUsdCents(localToUsdCents(amountLocal, country.currency, rates));
+  const catalogue = getCatalogue();
+
+  const check = checkEssentials(
+    { type, country, account, amountLocal, totalUsdCents: price.totalUsdCents },
+    catalogue.savedAccounts,
+    catalogue.usualMaxUsdCents
+  );
+
+  const quoteId = check.result === 'stop' ? null : saveQuote({
+    type, countryCode, countryName: country.name, flag: country.flag,
+    providerId: provider.id, providerName: provider.name, unitName: provider.unitName || null,
+    account: String(account).replace(/\D/g, ''), amountLocal, currency: country.currency,
+    ratePerUsd: rates.perUsd[country.currency], rateSource: rates.source,
+    ...price, safetyResult: check.result
+  });
+
+
+  response.json({
+    quoteId,
+    type,
+    country: { code: country.code, name: country.name, flag: country.flag, currency: country.currency, phonePrefix: country.phonePrefix },
+    provider: { id: provider.id, name: provider.name },
+    account: String(account).replace(/\D/g, ''),
+    amountLocal,
+    ratePerUsd: rates.perUsd[country.currency],
+    rateSource: rates.source,
+    rateProvider: rates.provider,
+    ...price,
+    safety: {
+      result: check.result,
+      reasons: check.reasons,
+      explanation: essentialsFallbackText(check.result),
+      checkedBy: 'Safety check by Thembeka'
+    },
+    needsConfirmation: check.result === 'review'
+  });
+});
+
+router.post('/essentials/buy', async (request, response) => {
+  const { quoteId, confirmedByUser } = request.body;
+  const quote = takeQuote(quoteId);
+
+  if (!quote) {
+    response.status(400).json({ error: 'This quote has expired. Please get a new quote.' });
+    return;
+  }
+  if (quote.safetyResult !== 'pass' && confirmedByUser !== true) {
+    response.status(400).json({ error: 'Please confirm that you have checked the number with the person.' });
+    return;
+  }
+
+  try {
+    // The wallet pays the partner. In simulated mode this only lowers the demo balance.
+    const payment = await sendUsdt('0xDEMO00000000000000000000000000000PARTNER', quote.totalUsdCents);
+    const voucher = issueVoucher(quote);
+
+    const order = {
+      reference: voucher.reference,
+      paymentReference: payment.reference,
+      date: new Date().toISOString(),
+      type: quote.type,
+      countryName: quote.countryName,
+      flag: quote.flag,
+      providerName: quote.providerName,
+      unitName: quote.unitName,
+      account: quote.account,
+      amountLocal: quote.amountLocal,
+      currency: quote.currency,
+      totalUsdCents: quote.totalUsdCents,
+      token: voucher.token,
+      forName: forName(quote),
+      simulated: Boolean(payment.simulated)
+    };
+    saveOrder(order);
+
+
+    response.json(order);
+  } catch (error) {
+    response.status(503).json({ error: `${error.message} Nothing has been paid.` });
+  }
+});
+
+router.get('/essentials/orders', (request, response) => {
+  response.json(listOrders());
+});
+
 // ---------- Plain-language text written by code (used when the AI is off) ----------
 
 function kycFallbackText(result) {
@@ -256,6 +375,25 @@ function scamFallbackText(result) {
     return 'Warning signs were found. Please contact the person on a number you already know before sending.';
   }
   return 'This request matches a known scam pattern. Do not send money until you have spoken to the person on a number you already know.';
+}
+
+function essentialsFallbackText(result) {
+  if (result === 'pass') {
+    return 'Everything looks correct. Review the total and approve when you are ready.';
+  }
+  if (result === 'review') {
+    return 'Please check the points below with the person before you pay.';
+  }
+  return 'Please correct the points below before you continue.';
+}
+
+// Who the voucher is for, using the saved accounts (for example "Gogo Moyo").
+function forName(quote) {
+  const saved = getCatalogue().savedAccounts.find((item) => item.account.replace(/^0/, '') === quote.account.replace(/^0/, ''));
+  if (!saved) {
+    return 'New number';
+  }
+  return saved.label.replace(/'s (phone|meter)$/, '');
 }
 
 function costSummary(comparison) {

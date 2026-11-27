@@ -43,9 +43,12 @@ export async function show(screenArea, state) {
     </section>
 
     <button class="btn btn-primary" id="start-send">Send money home</button>
+    <button class="btn btn-secondary btn-essentials" id="open-essentials">
+      <span aria-hidden="true">📱⚡</span> Buy airtime or electricity
+    </button>
     <button class="btn btn-secondary" id="open-converter">Currency converter</button>
     <button class="btn btn-secondary" id="open-history">Transaction history</button>
-    <button class="btn btn-link" id="open-recipient">Open recipient view (demonstration)</button>
+    <button class="btn btn-link" id="open-recipient">Open Gogo Moyo's view (demonstration)</button>
   `;
 
   screenArea.querySelector('#start-send').addEventListener('click', () => {
@@ -54,6 +57,7 @@ export async function show(screenArea, state) {
     state.preparedSend = null;
     goTo(state.kycVerified ? 'cost' : 'kyc');
   });
+  screenArea.querySelector('#open-essentials').addEventListener('click', () => goTo('essentials'));
   screenArea.querySelector('#open-converter').addEventListener('click', () => goTo('converter'));
   screenArea.querySelector('#open-history').addEventListener('click', () => goTo('history'));
   screenArea.querySelector('#open-recipient').addEventListener('click', () => goTo('recipient'));

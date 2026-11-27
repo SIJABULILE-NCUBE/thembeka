@@ -1,0 +1,158 @@
+{
+  "note": "Demo catalogue of airtime networks and prepaid electricity providers. Vouchers in the demo are simulated. Real purchases would go through a licensed partner in each country.",
+  "serviceFeePercent": 1.5,
+  "networkFeeUsdCents": 5,
+  "usualMaxUsdCents": 5000,
+  "countries": [
+    {
+      "code": "zw",
+      "name": "Zimbabwe",
+      "flag": "🇿🇼",
+      "currency": "USD",
+      "currencyNote": "Airtime and electricity in Zimbabwe are commonly priced in US dollars.",
+      "phonePrefix": "+263",
+      "phoneDigits": 9,
+      "networks": [
+        { "id": "econet", "name": "Econet" },
+        { "id": "netone", "name": "NetOne" },
+        { "id": "telecel", "name": "Telecel" }
+      ],
+      "electricity": { "id": "zesa", "name": "ZESA prepaid (ZETDC)", "unitName": "ZESA token" },
+      "airtimeAmounts": [1, 2, 5, 10],
+      "electricityAmounts": [5, 10, 20, 50],
+      "minAmount": 1,
+      "maxAmount": 200
+    },
+    {
+      "code": "za",
+      "name": "South Africa",
+      "flag": "🇿🇦",
+      "currency": "ZAR",
+      "phonePrefix": "+27",
+      "phoneDigits": 9,
+      "networks": [
+        { "id": "vodacom", "name": "Vodacom" },
+        { "id": "mtn", "name": "MTN" },
+        { "id": "cellc", "name": "Cell C" },
+        { "id": "telkom", "name": "Telkom" }
+      ],
+      "electricity": { "id": "eskom", "name": "Eskom prepaid", "unitName": "Eskom token" },
+      "airtimeAmounts": [10, 29, 50, 100],
+      "electricityAmounts": [50, 100, 200, 500],
+      "minAmount": 5,
+      "maxAmount": 3000
+    },
+    {
+      "code": "mz",
+      "name": "Mozambique",
+      "flag": "🇲🇿",
+      "currency": "MZN",
+      "phonePrefix": "+258",
+      "phoneDigits": 9,
+      "networks": [
+        { "id": "vodacom-mz", "name": "Vodacom" },
+        { "id": "movitel", "name": "Movitel" },
+        { "id": "tmcel", "name": "Tmcel" }
+      ],
+      "electricity": { "id": "edm", "name": "EDM Credelec", "unitName": "Credelec token" },
+      "airtimeAmounts": [50, 100, 200, 500],
+      "electricityAmounts": [200, 500, 1000, 2000],
+      "minAmount": 20,
+      "maxAmount": 10000
+    },
+    {
+      "code": "mw",
+      "name": "Malawi",
+      "flag": "🇲🇼",
+      "currency": "MWK",
+      "phonePrefix": "+265",
+      "phoneDigits": 9,
+      "networks": [
+        { "id": "airtel-mw", "name": "Airtel" },
+        { "id": "tnm", "name": "TNM" }
+      ],
+      "electricity": { "id": "escom", "name": "ESCOM prepaid", "unitName": "ESCOM token" },
+      "airtimeAmounts": [500, 1000, 2000, 5000],
+      "electricityAmounts": [5000, 10000, 20000, 50000],
+      "minAmount": 100,
+      "maxAmount": 300000
+    },
+    {
+      "code": "zm",
+      "name": "Zambia",
+      "flag": "🇿🇲",
+      "currency": "ZMW",
+      "phonePrefix": "+260",
+      "phoneDigits": 9,
+      "networks": [
+        { "id": "mtn-zm", "name": "MTN" },
+        { "id": "airtel-zm", "name": "Airtel" },
+        { "id": "zamtel", "name": "Zamtel" }
+      ],
+      "electricity": { "id": "zesco", "name": "ZESCO prepaid", "unitName": "ZESCO token" },
+      "airtimeAmounts": [10, 20, 50, 100],
+      "electricityAmounts": [50, 100, 200, 500],
+      "minAmount": 5,
+      "maxAmount": 5000
+    },
+    {
+      "code": "ke",
+      "name": "Kenya",
+      "flag": "🇰🇪",
+      "currency": "KES",
+      "phonePrefix": "+254",
+      "phoneDigits": 9,
+      "networks": [
+        { "id": "safaricom", "name": "Safaricom" },
+        { "id": "airtel-ke", "name": "Airtel" },
+        { "id": "telkom-ke", "name": "Telkom Kenya" }
+      ],
+      "electricity": { "id": "kplc", "name": "Kenya Power prepaid", "unitName": "Kenya Power token" },
+      "airtimeAmounts": [50, 100, 250, 500],
+      "electricityAmounts": [200, 500, 1000, 2000],
+      "minAmount": 10,
+      "maxAmount": 25000
+    },
+    {
+      "code": "tz",
+      "name": "Tanzania",
+      "flag": "🇹🇿",
+      "currency": "TZS",
+      "phonePrefix": "+255",
+      "phoneDigits": 9,
+      "networks": [
+        { "id": "vodacom-tz", "name": "Vodacom" },
+        { "id": "airtel-tz", "name": "Airtel" },
+        { "id": "yas", "name": "Yas" },
+        { "id": "halotel", "name": "Halotel" }
+      ],
+      "electricity": { "id": "tanesco", "name": "TANESCO LUKU", "unitName": "LUKU token" },
+      "airtimeAmounts": [1000, 2000, 5000, 10000],
+      "electricityAmounts": [5000, 10000, 20000, 50000],
+      "minAmount": 500,
+      "maxAmount": 500000
+    },
+    {
+      "code": "bw",
+      "name": "Botswana",
+      "flag": "🇧🇼",
+      "currency": "BWP",
+      "phonePrefix": "+267",
+      "phoneDigits": 8,
+      "networks": [
+        { "id": "mascom", "name": "Mascom" },
+        { "id": "orange-bw", "name": "Orange" },
+        { "id": "btc", "name": "BTC" }
+      ],
+      "electricity": { "id": "bpc", "name": "BPC prepaid", "unitName": "BPC token" },
+      "airtimeAmounts": [10, 20, 50, 100],
+      "electricityAmounts": [50, 100, 200, 500],
+      "minAmount": 5,
+      "maxAmount": 3000
+    }
+  ],
+  "savedAccounts": [
+    { "id": "gogo-phone", "label": "Gogo Moyo's phone", "type": "airtime", "countryCode": "zw", "providerId": "econet", "account": "771234567" },
+    { "id": "gogo-meter", "label": "Gogo Moyo's meter", "type": "electricity", "countryCode": "zw", "providerId": "zesa", "account": "04123456789" }
+  ]
+}

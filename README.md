@@ -27,6 +27,8 @@ Thembeka starts in South Africa, home to migrants from across the continent, and
 | 4. You approve | Nothing is sent until you tap **Approve and send** | You decide |
 | 5. Recipient confirms | The recipient selects **Confirm receipt**, so the sender knows the funds arrived | Both devices |
 
+**Airtime and electricity:** from the home screen, **Buy airtime or electricity** lets the sender pay for essentials for family in 8 countries, in USDT. Choose a country, a network (such as Econet, Vodacom, Safaricom or Airtel) or the country's prepaid electricity provider (such as ZESA, Eskom, EDM, ESCOM, ZESCO, Kenya Power, TANESCO or BPC), and an amount in the local currency. Thembeka shows the exchange rate, the cost in USDT, the fees and the total before anything is paid. Code rules check the number and the amount: a new number needs a review, and an invalid number or amount is High risk. Airtime is loaded to the phone, and electricity gives a 20-digit token that also appears on the recipient's screen. In the demo, top-ups and tokens are simulated; real ones need a licensed partner in each country.
+
 **Currency converter:** from the home screen, **Currency converter** shows what an amount is worth in USDT, and what the family receives in rand, metical, kwacha, shilling, pula or US dollars. It uses live rates when the device is online, and fixed demo rates when it is offline. A badge always shows which one you are seeing.
 
 **Who does what:** Thembeka does the **pre-checks** on the device. The **licensed provider** does the **official** ID verification and ongoing monitoring. **You** always make the final decision.
@@ -109,12 +111,14 @@ These screenshots were taken on a Windows 11 laptop with **Wi-Fi switched off**.
 
 1. Select **Send money home**, then **Check my details**. The demonstration passport expires within two months, so the result is **Review required**.
 2. Select **Submit to Demo Licensed Provider**, then **Continue**.
-3. Select **Compare total cost** for R1,500. Grandma Moyo receives the highest amount through Thembeka.
+3. Select **Compare total cost** for R1,500. Gogo Moyo receives the highest amount through Thembeka.
 4. Select **Scam: family member on a new number**, then **Check this message**. The result is **High risk**.
 5. Select **Cancel transfer**, start again, and select **Genuine request: school fees**. The result is **Low risk**.
 6. Select **Approve and send**.
-7. Open the recipient view in a second tab and select **Confirm receipt**. The first tab shows **Grandma Moyo has confirmed receipt**.
-8. Go back to the home screen and select **Currency converter**. Type an amount, choose the currencies, and see the value in USDT and in the family's currency.
+7. Open the recipient view in a second tab and select **Confirm receipt**. The first tab shows **Gogo Moyo has confirmed receipt**.
+8. Go back to the home screen and select **Buy airtime or electricity**. Choose **Electricity**, keep Gogo Moyo's saved ZESA meter, select **See the cost in USDT**, then **Approve and pay**. The token appears on Tendai's screen and in the recipient view.
+9. Select **Buy something else**, choose **Airtime**, change the country to **Kenya** and type a new number. The result is **Review required**, because Tendai has not paid for this number before.
+10. Go back to the home screen and select **Currency converter**. Type an amount, choose the currencies, and see the value in USDT and in the family's currency.
 
 ## Wallet modes
 
@@ -136,10 +140,12 @@ server.js              starts the app, loads the models once
 src/
   ai/                  QVAC: models, scam search, decision model, explanations
   checks/              code rules: KYC, transfer flags, warning words, combined result
-  money/               cost comparison, wallet, send records, exchange rates
+  money/               cost comparison, wallet, send records, exchange rates,
+                       airtime and electricity
   routes/api.js        the API the screens call
   data.js              loads the demo data
-data/                  fictional profiles, demo messages, scam library, demo rates
+data/                  fictional profiles, demo messages, scam library, demo rates,
+                       airtime networks and electricity providers
 public/                the web app (plain HTML, CSS and JavaScript, mobile first)
 scripts/checkModels.js model check with timings
 tests/                 rule tests (Node's built-in test runner)
@@ -152,24 +158,26 @@ tests/                 rule tests (Node's built-in test runner)
 - Safety check: all 3 demo messages give the expected result using the code rules alone (14 tests)
 - True-cost comparison maths (4 tests)
 - Currency converter maths and demo rates (5 tests)
+- Airtime and electricity rules, conversion and fees (10 tests)
 - Full send flow in simulated mode, tested in a browser at phone and laptop sizes
 - Approve button stays locked until warning confirmations are ticked
 - Local AI models load and run through the QVAC SDK 0.22.0
 
 **Known issues and next steps**
 - Testnet sends need the WDK balance and transfer calls completed (`src/money/wallet.js`)
-- The cost comparison uses fixed demo rates; the currency converter uses live rates when online
+- The cost comparison uses fixed demo rates; the currency converter and airtime and electricity use live rates when online
+- Airtime top-ups and electricity tokens are simulated; real ones need a licensed partner in each country
 - Passport details are typed, not scanned
 - Next: **voice**, so users can speak a request and hear the result read aloud, using QVAC's local speech-to-text and text-to-speech models
 - Next: **AI translation into African languages** such as isiZulu, isiNdebele, Shona, Chichewa and Swahili, running offline on the device
-- Next: **pay for essentials directly**, so the sender can buy airtime, mobile data and prepaid electricity for family anywhere in Africa, paid in USDT through licensed partners and checked by the same safety rules
+- Next: **real airtime and electricity** through licensed partners, plus mobile data bundles and more countries
 - Next: **local currencies**, so every amount is shown in the recipient's own currency (for example rand, kwacha, metical, shilling, naira or cedi) with the exchange rate stated clearly before the sender approves
 - Next: **exchange rates quoted by licensed providers** for every send, replacing the fixed demo rates in the cost comparison
 - Next: **mobile money cash-out**, so the recipient can receive funds to a mobile money wallet or collect cash from a licensed agent near home
 
 ## Privacy
 
-ID details and messages are processed on the device. Only what the licensed provider needs is shared, and only after the user approves. All people, documents and wallets in this repo are fictional.
+ID details and messages are processed on the device. Only what the licensed provider needs is shared, and only after the user approves. All people, documents, wallets and vouchers in this repo are fictional.
 
 Live exchange rates come from [ExchangeRate-API](https://www.exchangerate-api.com) when the device is online. Only the request for rates goes online; no personal details are sent.
 

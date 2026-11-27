@@ -4,7 +4,7 @@
     "label": "Genuine request: school fees",
     "recipientId": "grandma-moyo",
     "amountCents": 150000,
-    "text": "Tendai my child, school fees for your cousin are due on Friday. Thank you, Grandma.",
+    "text": "Tendai my child, school fees for your cousin are due on Friday. Thank you, Gogo.",
     "expected": "pass"
   },
   {

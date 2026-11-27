@@ -34,6 +34,7 @@ export const copy = {
   confirmStillSend: 'I understand that this request shows signs of fraud, and I choose to proceed.',
 
   simulatedNote: 'Demonstration transaction: no funds were transferred.',
+  simulatedVoucherNote: 'Demonstration voucher: not valid for real use. A real purchase would go through a licensed partner.',
   demoRatesNote: 'Demonstration rates: fixed values for illustration only.'
 };
 

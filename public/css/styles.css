@@ -649,3 +649,186 @@ a {
 .small {
   font-size: 0.8rem;
 }
+
+/* ---------- Airtime and electricity ---------- */
+.btn-essentials span {
+  margin-right: var(--space-1);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-button);
+  background: var(--green-soft);
+}
+
+.segment {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: transparent;
+  cursor: pointer;
+}
+
+.segment[aria-checked='true'] {
+  color: var(--on-dark);
+  background: var(--green-dark);
+}
+
+.chip-choice[aria-pressed='true'] {
+  border-color: var(--green-dark);
+  color: var(--on-dark);
+  background: var(--green-dark);
+  font-weight: 600;
+}
+
+.provider-name {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-button);
+  font-weight: 600;
+  background: var(--green-soft);
+}
+
+.input-with-prefix {
+  display: flex;
+  align-items: stretch;
+}
+
+.input-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: var(--radius-button) 0 0 var(--radius-button);
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--green-soft);
+}
+
+.input-prefix + .input {
+  border-radius: 0 var(--radius-button) var(--radius-button) 0;
+}
+
+.input-small {
+  max-width: 200px;
+}
+
+.summary-total dt,
+.summary-total dd {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.voucher {
+  text-align: center;
+  border: 2px dashed var(--green);
+}
+
+.voucher-token {
+  margin: var(--space-2) 0;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--green-dark);
+}
+
+/* ---------- Gogo Moyo's phone: big and simple ---------- */
+.gogo-hello {
+  font-size: 1.7rem;
+}
+
+.gogo-heading {
+  margin-top: var(--space-5);
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+.gogo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gogo-card {
+  margin-bottom: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.gogo-card-new {
+  border: 2px solid var(--green);
+  background: var(--green-soft);
+  text-align: center;
+}
+
+.gogo-card-quiet {
+  background: var(--background);
+}
+
+.gogo-label {
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+.gogo-value {
+  margin-bottom: var(--space-2);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.gogo-unit {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.gogo-token {
+  margin: var(--space-2) 0;
+  padding: var(--space-3);
+  border: 2px dashed var(--green);
+  border-radius: var(--radius-button);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--green-dark);
+}
+
+.gogo-done {
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.gogo-empty {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+.gogo-empty-mark {
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--space-3);
+  opacity: 0.5;
+}
+
+.btn-big {
+  min-height: 60px;
+  font-size: 1.15rem;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: var(--space-5);
+}

@@ -5,7 +5,9 @@
     "accountName": "Tendai Moyo",
     "role": "sender",
     "usualSendCents": 150000,
-    "knownRecipients": ["grandma-moyo"],
+    "knownRecipients": [
+      "grandma-moyo"
+    ],
     "kycDetails": {
       "fullName": "Tendai Moyo",
       "documentType": "passport",
@@ -14,14 +16,16 @@
       "dateOfBirth": "1995-03-14",
       "expiryDate": "AUTO_2_MONTHS",
       "nationality": "Zimbabwean"
-    }
+    },
+    "location": "Johannesburg, South Africa"
   },
   "grandma-moyo": {
     "id": "grandma-moyo",
-    "accountName": "Grandma Moyo",
+    "accountName": "Gogo Moyo",
     "role": "recipient",
-    "walletLabel": "Grandma Moyo's wallet",
-    "walletAddress": "0xDEMO0000000000000000000000000000000GM01"
+    "walletLabel": "Gogo Moyo's wallet",
+    "walletAddress": "0xDEMO0000000000000000000000000000000GM01",
+    "location": "Bulawayo, Zimbabwe"
   },
   "unknown-sender": {
     "id": "unknown-sender",
