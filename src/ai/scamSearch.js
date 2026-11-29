@@ -7,7 +7,7 @@
 // (an embedding). Messages with similar meaning get similar numbers, and
 // cosine similarity measures how close two lists are (1.0 = the same meaning).
 
-import { embed } from '@qvac/sdk';
+import { getQvac } from './qvac.js';
 import { getModelIds } from './models.js';
 import { withTimeout } from './withTimeout.js';
 import { loadScamLibraryFile } from '../data.js';
@@ -33,6 +33,7 @@ export async function loadScamLibrary() {
   try {
     // Using the same model for the library and for every message is important:
     // embeddings from different models can't be compared.
+    const { embed } = await getQvac();
     const { embedding } = await embed({ modelId: embedder, text: texts });
 
     libraryWithEmbeddings = library.map((scam, index) => {
@@ -51,6 +52,7 @@ export async function findClosestScams(messageText) {
   }
 
   try {
+    const { embed } = await getQvac();
     const { embedding } = await withTimeout(
       embed({ modelId: embedder, text: messageText }),
       config.timeoutMs,

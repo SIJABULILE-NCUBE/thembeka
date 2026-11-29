@@ -4,7 +4,7 @@
 // each choice in a single step, which is faster and more consistent than
 // asking a chat model to write an answer.
 
-import { decide } from '@qvac/sdk';
+import { getQvac } from './qvac.js';
 import { getModelIds } from './models.js';
 import { withTimeout } from './withTimeout.js';
 
@@ -24,6 +24,7 @@ export async function classifyMessage(messageText) {
   }
 
   try {
+    const { decide } = await getQvac();
     const response = await withTimeout(
       decide({
         modelId: decider,

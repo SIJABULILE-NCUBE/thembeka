@@ -120,6 +120,21 @@ These screenshots were taken on a Windows 11 laptop with **Wi-Fi switched off**.
 9. Select **Buy something else**, choose **Airtime**, change the country to **Kenya** and type a new number. The result is **Review required**, because Tendai has not paid for this number before.
 10. Go back to the home screen and select **Currency converter**. Type an amount, choose the currencies, and see the value in USDT and in the family's currency.
 
+## Online demo (Render)
+
+The online demo runs on Render's free plan. That plan has 512 MB of memory, which is too small for the three AI models (and the QVAC SDK is over 2 GB), so the cloud version installs without the SDK and runs with the **code rules only**. Every check still works; the explanations use Thembeka's own wording instead of the AI. The full version, with the AI running offline on the device, is the one you install on a laptop.
+
+Settings used on Render (also in `render.yaml`):
+
+| Setting | Value |
+|---|---|
+| Build command | `npm install --omit=optional` |
+| Start command | `npm run start:cloud` |
+| Instance type | Free |
+| Environment variable | `WALLET_MODE` = `simulated` |
+
+The free plan sleeps after 15 minutes without visitors, so the first visit after a break takes about a minute to load.
+
 ## Wallet modes
 
 Set `WALLET_MODE` in `.env`:
@@ -139,6 +154,7 @@ Never commit `.env`: it's listed in `.gitignore`.
 server.js              starts the app, loads the models once
 src/
   ai/                  QVAC: models, scam search, decision model, explanations
+                       (qvac.js loads the SDK only when the AI is used)
   checks/              code rules: KYC, transfer flags, warning words, combined result
   money/               cost comparison, wallet, send records, exchange rates,
                        airtime and electricity

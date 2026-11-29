@@ -1,0 +1,17 @@
+# render.yaml
+# Deploys Thembeka on Render's free plan.
+# The free plan has 512 MB of memory, which is too small for the three AI
+# models, so the cloud version installs without the QVAC SDK and runs with
+# the code rules only. The full version runs the AI offline on the device.
+services:
+  - type: web
+    name: thembeka
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=optional
+    startCommand: npm run start:cloud
+    envVars:
+      - key: WALLET_MODE
+        value: simulated
+      - key: NODE_VERSION
+        value: 22.21.0

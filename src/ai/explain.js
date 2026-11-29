@@ -3,7 +3,7 @@
 // The code has already decided the result. The AI only explains it, and if it
 // fails or writes something unusable, I use a code-written explanation instead.
 
-import { completion } from '@qvac/sdk';
+import { getQvac } from './qvac.js';
 import { getModelIds } from './models.js';
 import { withTimeout } from './withTimeout.js';
 
@@ -47,6 +47,7 @@ function buildPrompt(kind, facts) {
 }
 
 async function askModel(modelId, prompt) {
+  const { completion } = await getQvac();
   const run = completion({
     modelId,
     history: [{ role: 'user', content: prompt }],

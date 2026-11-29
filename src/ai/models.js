@@ -7,14 +7,7 @@
 //   EmbeddingGemma   finds messages that mean the same thing  (about 330 MB)
 //   Laya             gives pass / review / stop probabilities (about 350 MB)
 
-import {
-  loadModel,
-  unloadModel,
-  close,
-  QWEN3_600M_INST_Q4,
-  EMBEDDINGGEMMA_300M_Q8_0,
-  LAYA_MULTILINGUAL_322M_Q8_0
-} from '@qvac/sdk';
+import { getQvac, isQvacLoaded } from './qvac.js';
 
 // I keep the ids here so every request reuses the same loaded models.
 const loadedModels = {
@@ -25,6 +18,15 @@ const loadedModels = {
 
 export async function loadAllModels() {
   console.log('Loading local AI models (the first time downloads them)...');
+
+  let qvac;
+  try {
+    qvac = await getQvac();
+  } catch (error) {
+    console.log(`  The QVAC SDK is not installed here (${error.message}). Using code rules only.`);
+    return;
+  }
+  const { QWEN3_600M_INST_Q4, EMBEDDINGGEMMA_300M_Q8_0, LAYA_MULTILINGUAL_322M_Q8_0 } = qvac;
 
   loadedModels.explainer = await loadOneModel('Qwen3 explainer', {
     modelSrc: QWEN3_600M_INST_Q4,
@@ -48,6 +50,7 @@ export async function loadAllModels() {
 // falls back to the code rules, so the app still works.
 async function loadOneModel(label, options) {
   try {
+    const { loadModel } = await getQvac();
     const modelId = await loadModel({
       ...options,
       onProgress: (progress) => {
@@ -76,6 +79,11 @@ export function getModelStatus() {
 }
 
 export async function unloadAllModels() {
+  // If the SDK was never loaded (for example with --no-ai), there is nothing to unload.
+  if (!isQvacLoaded()) {
+    return;
+  }
+  const { unloadModel, close } = await getQvac();
   for (const modelId of Object.values(loadedModels)) {
     if (modelId) {
       await unloadModel({ modelId, clearStorage: false });

@@ -8,7 +8,8 @@
     "start": "node server.js",
     "start:no-ai": "node server.js --no-ai",
     "test": "node --test",
-    "check-models": "node scripts/checkModels.js"
+    "check-models": "node scripts/checkModels.js",
+    "start:cloud": "node server.js --no-ai"
   },
   "author": "Sijabulile Ncube",
   "license": "UNLICENSED",
@@ -17,8 +18,10 @@
     "node": ">=22.17"
   },
   "dependencies": {
-    "@qvac/sdk": "0.22.0",
     "dotenv": "^16.4.5",
     "express": "^4.21.2"
+  },
+  "optionalDependencies": {
+    "@qvac/sdk": "0.22.0"
   }
 }
