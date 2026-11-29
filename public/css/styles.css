@@ -842,12 +842,8 @@ a {
   margin-top: var(--space-4);
 }
 
-.is-embedded .badge-offline {
-  font-size: 0.65rem;
-  white-space: nowrap;
-}
-
-/* Gogo's phone keeps the header simple. */
+/* The demo page header already shows the AI status, so the phones don't repeat it. */
+.is-embedded .badge-offline,
 .view-gogo .badge-offline {
   display: none;
 }

@@ -96,7 +96,7 @@ body.showcase {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-3);
-  max-width: 1320px;
+  max-width: 1400px;
   margin: var(--space-4) auto 0;
   padding: 0 var(--space-5);
   list-style: none;
@@ -146,16 +146,28 @@ body.showcase {
 .sc-grid {
   display: grid;
   grid-template-columns: 380px 380px minmax(360px, 1fr);
-  gap: var(--space-5);
-  max-width: 1320px;
+  gap: 64px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: var(--space-4) var(--space-5) var(--space-5);
 }
 
 .sc-col {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+/* A thin line between the three views, in the gap between them. */
+.sc-col + .sc-col::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: -32px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(14, 27, 23, 0.18) 8%, rgba(14, 27, 23, 0.18) 92%, transparent);
 }
 
 .sc-person {
@@ -484,7 +496,7 @@ body.showcase {
 }
 
 .sc-footer {
-  max-width: 1320px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 var(--space-5) var(--space-5);
   font-size: 0.75rem;
@@ -493,10 +505,14 @@ body.showcase {
 }
 
 /* ---------- Medium laptops: slightly narrower phones ---------- */
-@media (max-width: 1320px) {
+@media (max-width: 1400px) {
   .sc-grid {
-    grid-template-columns: 360px 360px minmax(340px, 1fr);
-    gap: var(--space-4);
+    grid-template-columns: 350px 350px minmax(330px, 1fr);
+    gap: 48px;
+  }
+
+  .sc-col + .sc-col::before {
+    left: -24px;
   }
 }
 
@@ -559,6 +575,10 @@ body.showcase {
   }
 
   .sc-col {
+    display: none;
+  }
+
+  .sc-col + .sc-col::before {
     display: none;
   }
 
