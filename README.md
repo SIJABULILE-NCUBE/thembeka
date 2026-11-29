@@ -4,6 +4,12 @@
 
 Built for the **GAIC x Tether Advanced AI Foundations Bootcamp** (November 2026) with Tether's **QVAC SDK** for local AI and the **Wallet Development Kit (WDK)** for USDT.
 
+## Try it online
+
+**Live demo:** https://thembeka.onrender.com
+
+The demo page shows **Tendai's phone**, **Gogo's phone** and **Behind the scenes** side by side (on a phone they become tabs). The online version runs the code rules only; the full version runs the AI offline on the device. The first visit after a quiet spell can take up to a minute to load.
+
 ## Demo video
 
 - ▶️ [Part 1: Thembeka demo](https://www.loom.com/share/e120dbf0fae94b88ae57d8838888916d)
@@ -28,6 +34,8 @@ Thembeka starts in South Africa, home to migrants from across the continent, and
 | 5. Recipient confirms | The recipient selects **Confirm receipt**, so the sender knows the funds arrived | Both devices |
 
 **Airtime and electricity:** from the home screen, **Buy airtime or electricity** lets the sender pay for essentials for family in 8 countries, in USDT. Choose a country, a network (such as Econet, Vodacom, Safaricom or Airtel) or the country's prepaid electricity provider (such as ZESA, Eskom, EDM, ESCOM, ZESCO, Kenya Power, TANESCO or BPC), and an amount in the local currency. Thembeka shows the exchange rate, the cost in USDT, the fees and the total before anything is paid. Code rules check the number and the amount: a new number needs a review, and an invalid number or amount is High risk. Airtime is loaded to the phone, and electricity gives a 20-digit token that also appears on the recipient's screen. In the demo, top-ups and tokens are simulated; real ones need a licensed partner in each country.
+
+**Behind the scenes:** the demo page shows a live list of what Thembeka does at each step: which code rule ran, which AI model ran on the device, what the wallet did, and whether the step ran on the device or online. ID, phone and meter numbers are masked. **Reset demo** at the top starts everything again from the same point.
 
 **Currency converter:** from the home screen, **Currency converter** shows what an amount is worth in USDT, and what the family receives in rand, metical, kwacha, shilling, pula or US dollars. It uses live rates when the device is online, and fixed demo rates when it is offline. A badge always shows which one you are seeing.
 
@@ -75,7 +83,9 @@ npm start
 
 On macOS or Linux, use `cp .env.example .env` instead of `copy`.
 
-Open **http://localhost:3000** in your browser. The first start downloads the models; the badge at the top changes to **Offline checks ready** when they're loaded.
+Open **http://localhost:3000** in your browser. This is the demo page, with Tendai's phone, Gogo's phone and Behind the scenes side by side. To open the phone app on its own, use **http://localhost:3000/app.html**.
+
+The first start downloads the models; the badge at the top changes to **Offline AI checks ready** when they're loaded.
 
 > `npm install` may report "vulnerabilities". Don't run `npm audit fix --force`: it can change the pinned QVAC SDK version.
 
@@ -109,14 +119,16 @@ These screenshots were taken on a Windows 11 laptop with **Wi-Fi switched off**.
 
 ## Demo walkthrough
 
-1. Select **Send money home**, then **Check my details**. The demonstration passport expires within two months, so the result is **Review required**.
+Open the demo page and select **Reset demo**. Every step below appears in **Behind the scenes** as it happens.
+
+1. On Tendai's phone, select **Send money home**, then **Check my details**. The demonstration passport expires within two months, so the result is **Review required**.
 2. Select **Submit to Demo Licensed Provider**, then **Continue**.
 3. Select **Compare total cost** for R1,500. Gogo receives the highest amount through Thembeka.
 4. Select **Scam: family member on a new number**, then **Check this message**. The result is **High risk**.
 5. Select **Cancel transfer**, start again, and select **Genuine request: school fees**. The result is **Low risk**.
 6. Select **Approve and send**.
-7. Open the recipient view in a second tab and select **Confirm receipt**. The first tab shows **Gogo has confirmed receipt**.
-8. Go back to the home screen and select **Buy airtime or electricity**. Choose **Electricity**, keep Gogo's saved ZESA meter, select **See the cost in USDT**, then **Approve and pay**. The token appears on Tendai's screen and in the recipient view.
+7. On Gogo's phone, select **Confirm receipt**. Tendai's phone shows **Gogo has confirmed receipt**.
+8. Go back to the home screen and select **Buy airtime or electricity**. Choose **Electricity**, keep Gogo's saved ZESA meter, select **See the cost in USDT**, then **Approve and pay**. The token appears on both phones.
 9. Select **Buy something else**, choose **Airtime**, change the country to **Kenya** and type a new number. The result is **Review required**, because Tendai has not paid for this number before.
 10. Go back to the home screen and select **Currency converter**. Type an amount, choose the currencies, and see the value in USDT and in the family's currency.
 
@@ -159,10 +171,12 @@ src/
   money/               cost comparison, wallet, send records, exchange rates,
                        airtime and electricity
   routes/api.js        the API the screens call
+  activity.js          the Behind the scenes log
   data.js              loads the demo data
 data/                  fictional profiles, demo messages, scam library, demo rates,
                        airtime networks and electricity providers
-public/                the web app (plain HTML, CSS and JavaScript, mobile first)
+public/index.html      the demo page: two phones and Behind the scenes
+public/app.html        the phone app (plain HTML, CSS and JavaScript, mobile first)
 scripts/checkModels.js model check with timings
 tests/                 rule tests (Node's built-in test runner)
 ```
@@ -175,6 +189,7 @@ tests/                 rule tests (Node's built-in test runner)
 - True-cost comparison maths (4 tests)
 - Currency converter maths and demo rates (5 tests)
 - Airtime and electricity rules, conversion and fees (10 tests)
+- Demo page with both phones and the live Behind the scenes log, tested in a browser
 - Full send flow in simulated mode, tested in a browser at phone and laptop sizes
 - Approve button stays locked until warning confirmations are ticked
 - Local AI models load and run through the QVAC SDK 0.22.0

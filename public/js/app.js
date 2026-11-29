@@ -18,6 +18,17 @@ import * as essentials from './screens/essentials.js';
 
 const screens = { home, kyc, cost, scam, approve, sent, recipient, history, converter, essentials };
 
+// The same app runs as Tendai's phone (the default) or as Gogo's phone
+// (app.html?view=gogo). On the demo page both phones sit side by side.
+const params = new URLSearchParams(window.location.search);
+export const view = params.get('view') === 'gogo' ? 'gogo' : 'sender';
+export const isEmbedded = window.self !== window.top;
+
+document.body.classList.add(`view-${view}`);
+if (isEmbedded) {
+  document.body.classList.add('is-embedded');
+}
+
 export const state = {
   demo: null,
   status: null,
@@ -42,7 +53,12 @@ export function goTo(screenName) {
 
 async function showCurrentScreen() {
   const screenName = window.location.hash.replace('#', '') || 'home';
-  const screen = screens[screenName] || screens.home;
+  let screen = screens[screenName] || screens.home;
+
+  // Gogo's phone only ever shows her own screen.
+  if (view === 'gogo') {
+    screen = screens.recipient;
+  }
 
   window.scrollTo(0, 0);
   await screen.show(screenArea, state);

@@ -12,6 +12,11 @@ const walletMode = process.env.WALLET_MODE || 'simulated';
 // Simulated balance for practice: 1,000.00 USDT, kept in US cents. Enough for many practice runs.
 let simulatedBalanceUsdCents = 100000;
 
+// Used by "Reset demo" on the demo page, so every demo starts the same way.
+export function resetSimulatedBalance() {
+  simulatedBalanceUsdCents = 100000;
+}
+
 export function getWalletMode() {
   return walletMode;
 }

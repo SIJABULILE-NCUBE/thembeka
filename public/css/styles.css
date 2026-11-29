@@ -832,3 +832,22 @@ a {
   margin: 0;
   padding-left: var(--space-5);
 }
+
+/* ---------- Inside the phone frames on the demo page ---------- */
+.is-embedded .app {
+  padding-bottom: var(--space-4);
+}
+
+.is-embedded .footer-note {
+  margin-top: var(--space-4);
+}
+
+.is-embedded .badge-offline {
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+/* Gogo's phone keeps the header simple. */
+.view-gogo .badge-offline {
+  display: none;
+}

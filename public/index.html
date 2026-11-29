@@ -4,29 +4,125 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1b7a5d" />
-    <title>Thembeka</title>
-    <meta name="description" content="Send money home safely, with offline KYC and scam checks and a human approval step." />
+    <title>Thembeka: live demo</title>
+    <meta name="description" content="Thembeka helps Africans send money home safely and legally in USDT, with KYC and fraud checks that run on the device." />
     <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/showcase.css" />
   </head>
-  <body>
-    <div class="app">
-      <header class="app-header">
-        <a class="logo" href="#home" aria-label="Thembeka home">
-          <img class="logo-mark" src="img/logo.svg" alt="" />
-          Thembeka
-        </a>
-        <span id="offline-badge" class="badge-offline is-loading">Loading offline checks…</span>
-      </header>
+  <body class="showcase">
+    <header class="sc-header">
+      <div class="sc-brand">
+        <img src="img/logo.svg" alt="" class="sc-logo" />
+        <div>
+          <div class="sc-name">Thembeka <span class="sc-tag">Live demo</span></div>
+          <div class="sc-tagline">Safe, legal money home across Africa, in USDT</div>
+        </div>
+      </div>
+      <div class="sc-actions">
+        <span id="sc-status" class="badge-offline is-loading">Loading offline checks…</span>
+        <button class="sc-button" id="sc-reset" type="button">Reset demo</button>
+        <a class="sc-button sc-button-ghost" href="https://github.com/SIJABULILE-NCUBE/thembeka" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
 
-      <main id="screen" class="app-main" aria-live="polite"></main>
+    <ol class="sc-guide">
+      <li><span class="sc-step">1</span><div><strong>Tendai sends</strong><span>Check ID, see the true cost, run the safety check, or buy airtime and electricity.</span></div></li>
+      <li><span class="sc-step">2</span><div><strong>Thembeka checks</strong><span>Every step appears in Behind the scenes: code rules, local AI and the wallet.</span></div></li>
+      <li><span class="sc-step">3</span><div><strong>Gogo receives</strong><span>Money, airtime and electricity tokens appear on Gogo's phone.</span></div></li>
+    </ol>
 
-      <p class="footer-note">Demonstration application. All people, documents, funds and vouchers shown are fictional.</p>
-    </div>
+    <nav class="sc-tabs" role="tablist" aria-label="Choose a view">
+      <button role="tab" id="tab-tendai" aria-controls="col-tendai" aria-selected="true">Tendai</button>
+      <button role="tab" id="tab-gogo" aria-controls="col-gogo" aria-selected="false">Gogo<span class="sc-dot" hidden></span></button>
+      <button role="tab" id="tab-behind" aria-controls="col-behind" aria-selected="false">Behind the scenes<span class="sc-dot" hidden></span></button>
+    </nav>
 
-    <script type="module" src="js/app.js"></script>
+    <main class="sc-grid">
+      <section class="sc-col is-active" id="col-tendai" role="tabpanel" aria-labelledby="tab-tendai">
+        <div class="sc-person">
+          <span class="sc-avatar sc-avatar-tendai" aria-hidden="true">T</span>
+          <div><strong>Tendai</strong><small>Sender · Johannesburg, South Africa 🇿🇦</small></div>
+        </div>
+        <div class="sc-phone">
+          <iframe id="frame-tendai" src="app.html?view=sender" title="Tendai's phone"></iframe>
+        </div>
+      </section>
+
+      <section class="sc-col" id="col-gogo" role="tabpanel" aria-labelledby="tab-gogo">
+        <div class="sc-person">
+          <span class="sc-avatar sc-avatar-gogo" aria-hidden="true">G</span>
+          <div><strong>Gogo</strong><small>Recipient · Bulawayo, Zimbabwe 🇿🇼</small></div>
+        </div>
+        <div class="sc-phone">
+          <iframe id="frame-gogo" src="app.html?view=gogo#recipient" title="Gogo's phone"></iframe>
+        </div>
+      </section>
+
+      <section class="sc-col sc-panel" id="col-behind" role="tabpanel" aria-labelledby="tab-behind">
+        <div class="sc-person">
+          <span class="sc-avatar sc-avatar-behind" aria-hidden="true">
+            <img src="img/logo.svg" alt="" />
+          </span>
+          <div><strong>Behind the scenes</strong><small>What Thembeka does at each step, live</small></div>
+        </div>
+
+        <div class="sc-panel-body">
+          <section class="sc-card" aria-labelledby="converter-title">
+            <div class="sc-card-head">
+              <h2 id="converter-title">Currency converter</h2>
+              <span id="rate-badge" class="badge-demo">Loading rates…</span>
+            </div>
+            <div class="sc-convert">
+              <label class="sr-only" for="convert-amount">Amount</label>
+              <input class="input" id="convert-amount" type="number" min="0" inputmode="decimal" value="1500" />
+              <label class="sr-only" for="convert-from">From currency</label>
+              <select class="select" id="convert-from"></select>
+            </div>
+            <div class="sc-convert-result">
+              <div><span class="sc-big" id="convert-usdt">…</span><span class="muted"> USDT</span></div>
+              <div class="sc-convert-to">
+                <span class="muted">which is</span>
+                <strong id="convert-to-amount">…</strong>
+                <label class="sr-only" for="convert-to">To currency</label>
+                <select class="select select-small" id="convert-to"></select>
+              </div>
+            </div>
+            <p class="sc-rates-title">1 USDT equals</p>
+            <ul class="sc-rates" id="rate-list" aria-label="1 USDT in each currency"></ul>
+            <p class="sc-fineprint" id="rate-note"></p>
+          </section>
+
+          <section class="sc-card sc-feed-card" aria-labelledby="feed-title">
+            <div class="sc-card-head">
+              <h2 id="feed-title">Live activity</h2>
+              <span class="sc-live"><span class="sc-pulse" aria-hidden="true"></span>Live</span>
+            </div>
+            <ul class="sc-legend" aria-label="Key">
+              <li><span class="kind kind-rules"></span>Code rules</li>
+              <li><span class="kind kind-ai"></span>AI on the device</li>
+              <li><span class="kind kind-wallet"></span>WDK wallet</li>
+              <li><span class="kind kind-partner"></span>Partner</li>
+              <li><span class="kind kind-person"></span>Person</li>
+            </ul>
+            <ol class="sc-feed" id="feed" aria-live="polite"></ol>
+            <div class="sc-feed-empty" id="feed-empty">
+              <p><strong>Nothing yet.</strong></p>
+              <p class="muted">Start on Tendai's phone. Each step he takes appears here, with who did it and whether it ran on the device.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sc-footer">
+      Demonstration: all people, documents, funds and vouchers are fictional. The full version runs three AI models offline on the device.
+      Built by Sijabulile Ncube.
+    </footer>
+
+    <script type="module" src="js/showcase.js"></script>
   </body>
 </html>

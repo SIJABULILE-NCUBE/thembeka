@@ -3,7 +3,7 @@
 
 import { callApi, formatUsd, formatRand, escapeHtml } from '../helpers.js';
 import { copy } from '../copy.js';
-import { goTo } from '../app.js';
+import { goTo, isEmbedded } from '../app.js';
 
 export async function show(screenArea, state) {
   let balanceHtml = '<p class="muted">Balance is currently unavailable.</p>';
@@ -48,7 +48,7 @@ export async function show(screenArea, state) {
     </button>
     <button class="btn btn-secondary" id="open-converter">Currency converter</button>
     <button class="btn btn-secondary" id="open-history">Transaction history</button>
-    <button class="btn btn-link" id="open-recipient">Open Gogo's view (demonstration)</button>
+    ${isEmbedded ? '' : '<button class="btn btn-link" id="open-recipient">Open Gogo\'s view (demonstration)</button>'}
   `;
 
   screenArea.querySelector('#start-send').addEventListener('click', () => {
@@ -60,5 +60,11 @@ export async function show(screenArea, state) {
   screenArea.querySelector('#open-essentials').addEventListener('click', () => goTo('essentials'));
   screenArea.querySelector('#open-converter').addEventListener('click', () => goTo('converter'));
   screenArea.querySelector('#open-history').addEventListener('click', () => goTo('history'));
-  screenArea.querySelector('#open-recipient').addEventListener('click', () => goTo('recipient'));
+  // On the demo page Gogo's phone is already next to Tendai's, so this link is hidden there.
+  const recipientLink = screenArea.querySelector('#open-recipient');
+  if (recipientLink) {
+    recipientLink.addEventListener('click', () => {
+      window.location.href = 'app.html?view=gogo';
+    });
+  }
 }

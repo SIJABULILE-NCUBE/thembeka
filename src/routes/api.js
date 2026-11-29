@@ -9,16 +9,21 @@ import { checkTransfer } from '../checks/transferFlags.js';
 import { checkMessageWords } from '../checks/messageWarnings.js';
 import { combineResult } from '../checks/combineResult.js';
 import { compareCosts } from '../money/costCompare.js';
-import { getBalance, prepareUsdtTransfer, sendUsdt, getWalletMode } from '../money/wallet.js';
-import { savePreparedSend, takePreparedSend, readHistory, addToHistory, markAsReceived } from '../money/sendStore.js';
+import { getBalance, prepareUsdtTransfer, sendUsdt, getWalletMode, resetSimulatedBalance } from '../money/wallet.js';
+import { savePreparedSend, takePreparedSend, readHistory, addToHistory, markAsReceived, clearHistory } from '../money/sendStore.js';
+import { getRates, currencies, localToUsdCents } from '../money/rates.js';
+import {
+  getCatalogue, findCountry, findProvider, priceInUsdCents,
+  saveQuote, takeQuote, issueVoucher, saveOrder, listOrders, clearOrders
+} from '../money/essentials.js';
+import { checkEssentials } from '../checks/essentialsCheck.js';
+import { logActivity, getActivity, clearActivity, maskNumber, startedAt } from '../activity.js';
 import { findClosestScams } from '../ai/scamSearch.js';
 import { classifyMessage } from '../ai/decision.js';
 import { explainResult } from '../ai/explain.js';
 import { getModelStatus } from '../ai/models.js';
 import { loadProfiles, loadMessages, loadDemoRates } from '../data.js';
-import { getRates, currencies, localToUsdCents } from '../money/rates.js';
-import { getCatalogue, findCountry, findProvider, priceInUsdCents, saveQuote, takeQuote, issueVoucher, saveOrder, listOrders } from '../money/essentials.js';
-import { checkEssentials } from '../checks/essentialsCheck.js';
+import { patternNames } from './patternNames.js';
 
 const router = express.Router();
 const profiles = loadProfiles();
@@ -26,12 +31,6 @@ const demoRates = loadDemoRates();
 const providerName = 'Demo Licensed Provider';
 
 // ---------- Status and demo data ----------
-
-// Exchange rates for the currency converter: live when online, demo when offline.
-router.get('/rates', async (request, response) => {
-  const rates = await getRates();
-  response.json({ ...rates, currencies, usdtNote: '1 USDT is treated as 1 US dollar.' });
-});
 
 router.get('/status', (request, response) => {
   const models = getModelStatus();
@@ -57,6 +56,15 @@ router.post('/kyc/check', async (request, response) => {
   const fallbackText = kycFallbackText(check.result);
   const explained = await explainResult('KYC pre-check of ID details', check, fallbackText);
 
+  logActivity({
+    actor: 'Code rules',
+    kind: 'rules',
+    title: `KYC pre-check: ${resultWord(check.result)}`,
+    detail: `Checked the ${details.documentType || 'document'} ending ${maskNumber(details.documentNumber)}: required fields, expiry date, age, number format and name match. ${check.reasons.join(' ')}`,
+    tone: check.result
+  });
+  logExplanation(explained);
+
   response.json({ ...check, ...explained, checkedBy: 'Thembeka' });
 });
 
@@ -71,6 +79,15 @@ router.post('/kyc/submit', (request, response) => {
     return;
   }
 
+  logActivity({
+    actor: `${providerName} (simulated)`,
+    kind: 'partner',
+    title: 'Official KYC verification: verified',
+    detail: 'Only this step needs the internet. The licensed provider does the official KYC under FICA. In the demo its answer is simulated.',
+    tone: 'pass',
+    onDevice: false
+  });
+
   response.json({ status: 'verified', provider: providerName, simulated: true });
 });
 
@@ -84,6 +101,15 @@ router.post('/cost', (request, response) => {
   }
 
   const comparison = compareCosts(amountCents, demoRates);
+
+  logActivity({
+    actor: 'Cost engine (code)',
+    kind: 'rules',
+    title: `Compared ${comparison.options.length} ways to send R${(amountCents / 100).toLocaleString('en-US')}`,
+    detail: `With Thembeka the recipient receives ${formatUsd(comparison.best.receivedUsdCents)} in USDT. The fee is fixed and shown before sending. The informal carrier can only be shown as a range.`,
+    tone: 'info'
+  });
+
   response.json({ ...comparison, summary: costSummary(comparison) });
 });
 
@@ -113,6 +139,46 @@ router.post('/scam/check', async (request, response) => {
     { result, reasons },
     scamFallbackText(result)
   );
+
+  logActivity({
+    actor: 'Code rules',
+    kind: 'rules',
+    title: flags.length > 0 ? `Found ${flags.length} warning sign${flags.length === 1 ? '' : 's'}` : 'No warning signs found',
+    detail: flags.length > 0 ? reasons.join(' ') : 'Checked the recipient, the amount, how often Tendai sends, and the wording of the message.',
+    tone: flags.some((flag) => flag.serious) ? 'stop' : flags.length > 0 ? 'review' : 'pass'
+  });
+
+  if (closestScam) {
+    const percent = Math.round(closestScam.score * 100);
+    logActivity({
+      actor: 'EmbeddingGemma (on device)',
+      kind: 'ai',
+      title: `Closest known scam: ${patternNames[closestScam.pattern] || closestScam.pattern}`,
+      detail: `${percent}% similar in meaning to a scam in the library of 18 examples. A match of 80% or more means High risk, 65% or more means Review.`,
+      tone: closestScam.score >= 0.8 ? 'stop' : closestScam.score >= 0.65 ? 'review' : 'info'
+    });
+  } else {
+    logActivity({ actor: 'EmbeddingGemma (on device)', kind: 'ai', title: 'Scam library search skipped', detail: 'The AI model is not loaded, so the code rules decide on their own.', tone: 'info' });
+  }
+
+  if (decision) {
+    logActivity({
+      actor: 'Laya (on device)',
+      kind: 'ai',
+      title: 'Risk assessment',
+      detail: `Low risk ${Math.round(decision.pass * 100)}%, review ${Math.round(decision.review * 100)}%, high risk ${Math.round(decision.stop * 100)}%.`,
+      tone: 'info'
+    });
+  }
+
+  logActivity({
+    actor: 'Thembeka decision',
+    kind: 'rules',
+    title: `Final result: ${resultWord(result)}`,
+    detail: 'The code rules decide. The AI can only make the result stricter, never safer.',
+    tone: result
+  });
+  logExplanation(explained);
 
   response.json({
     result,
@@ -172,6 +238,14 @@ router.post('/send/prepare', async (request, response) => {
       kycStatus: kycStatus || 'not checked'
     });
 
+    logActivity({
+      actor: 'Thembeka',
+      kind: 'rules',
+      title: `Transfer prepared: ${formatUsd(thembeka.receivedUsdCents)} to ${recipient.accountName}`,
+      detail: `The code rules ran again on the server, so the safety check cannot be skipped. Result: ${resultWord(safetyResult)}. Waiting for Tendai's approval; this summary expires in 10 minutes.`,
+      tone: safetyResult
+    });
+
     response.json({
       preparedId,
       recipientName: recipient.accountName,
@@ -219,6 +293,17 @@ router.post('/send/approve', async (request, response) => {
       simulated: Boolean(sent.simulated)
     };
     addToHistory(record);
+
+    logActivity({ actor: 'Tendai', kind: 'person', title: 'Approved the transfer', detail: preparedSend.safetyResult === 'pass' ? 'Nothing moves until the sender says yes.' : 'Tendai confirmed he had checked the request with the person first.', tone: 'info', onDevice: true });
+    logActivity({
+      actor: `WDK wallet (${record.simulated ? 'simulated' : 'testnet'})`,
+      kind: 'wallet',
+      title: `Sent ${(record.amountUsdCents / 100).toFixed(2)} USDT to ${record.recipientName}`,
+      detail: `Reference ${record.reference}. ${record.simulated ? 'Demonstration transaction: no funds were transferred.' : ''}`,
+      tone: 'pass',
+      onDevice: false
+    });
+
     response.json(record);
   } catch (error) {
     response.status(503).json({ error: `${error.message} No funds have been sent.` });
@@ -231,11 +316,37 @@ router.post('/send/confirm', (request, response) => {
     response.status(404).json({ error: 'This transfer could not be found.' });
     return;
   }
+
+  logActivity({ actor: send.recipientName, kind: 'person', title: 'Confirmed receipt', detail: `Reference ${send.reference}. Tendai is notified, so both sides have a record.`, tone: 'pass' });
   response.json(send);
 });
 
 router.get('/history', (request, response) => {
   response.json(readHistory());
+});
+
+
+// ---------- Behind the scenes (demo page) ----------
+
+router.get('/activity', (request, response) => {
+  response.json({ startedAt, entries: getActivity(Number(request.query.since) || 0) });
+});
+
+// Resets the demo so every presentation starts the same way.
+router.post('/demo/reset', (request, response) => {
+  clearHistory();
+  clearOrders();
+  clearActivity();
+  resetSimulatedBalance();
+  logActivity({ actor: 'Thembeka', kind: 'rules', title: 'Demo reset', detail: 'History, vouchers and the demo wallet balance were reset.', tone: 'info' });
+  response.json({ ok: true });
+});
+
+// ---------- Exchange rates ----------
+
+router.get('/rates', async (request, response) => {
+  const rates = await getRates();
+  response.json({ ...rates, currencies, usdtNote: '1 USDT is treated as 1 US dollar.' });
 });
 
 // ---------- Airtime and electricity, paid in USDT ----------
@@ -285,6 +396,21 @@ router.post('/essentials/quote', async (request, response) => {
     ...price, safetyResult: check.result
   });
 
+  logActivity({
+    actor: rates.source === 'live' ? `Live rates (${rates.provider})` : 'Demo rates (offline)',
+    kind: 'rates',
+    title: `1 USDT = ${rates.perUsd[country.currency]} ${country.currency}`,
+    detail: `${amountLocal} ${country.currency} of ${provider.name} ${type} costs ${(price.totalUsdCents / 100).toFixed(2)} USDT, including a ${getCatalogue().serviceFeePercent}% service fee and the network fee.`,
+    tone: 'info',
+    onDevice: rates.source !== 'live'
+  });
+  logActivity({
+    actor: 'Code rules',
+    kind: 'rules',
+    title: `${type === 'airtime' ? 'Airtime' : 'Electricity'} check: ${resultWord(check.result)}`,
+    detail: check.reasons.length > 0 ? check.reasons.join(' ') : `Checked the ${type === 'airtime' ? 'number' : 'meter number'} ending ${maskNumber(account)}, the amount limits and whether it is a saved number.`,
+    tone: check.result
+  });
 
   response.json({
     quoteId,
@@ -344,6 +470,25 @@ router.post('/essentials/buy', async (request, response) => {
     };
     saveOrder(order);
 
+    logActivity({ actor: 'Tendai', kind: 'person', title: `Approved ${quote.type === 'airtime' ? 'the airtime' : 'the electricity'} purchase`, detail: 'Nothing is paid until the sender says yes.', tone: 'info' });
+    logActivity({
+      actor: `WDK wallet (${order.simulated ? 'simulated' : 'testnet'})`,
+      kind: 'wallet',
+      title: `Paid ${(quote.totalUsdCents / 100).toFixed(2)} USDT to the ${quote.countryName} partner`,
+      detail: `Payment reference ${payment.reference}.`,
+      tone: 'pass',
+      onDevice: false
+    });
+    logActivity({
+      actor: `${quote.providerName} partner (simulated)`,
+      kind: 'partner',
+      title: quote.type === 'airtime' ? `Airtime loaded: ${quote.amountLocal} ${quote.currency}` : `Token issued: ${quote.amountLocal} ${quote.currency} of electricity`,
+      detail: quote.type === 'airtime'
+        ? `Sent to the number ending ${maskNumber(quote.account)}. Gogo sees it on her phone straight away.`
+        : `${quote.unitName} for the meter ending ${maskNumber(quote.account)}. It appears on Gogo's phone, ready to enter on the meter.`,
+      tone: 'pass',
+      onDevice: false
+    });
 
     response.json(order);
   } catch (error) {
@@ -394,6 +539,21 @@ function forName(quote) {
     return 'New number';
   }
   return saved.label.replace(/'s (phone|meter)$/, '');
+}
+
+// Logs who wrote the explanation: the AI on the device, or the code.
+function logExplanation(explained) {
+  logActivity({
+    actor: explained.aiUsed ? 'Qwen3 (on device)' : 'Code fallback',
+    kind: explained.aiUsed ? 'ai' : 'rules',
+    title: explained.aiUsed ? 'Wrote the plain-language explanation' : 'Used a code-written explanation',
+    detail: explained.aiUsed ? 'The AI explains the result; it does not change it.' : 'The AI was not used for this step, so Thembeka used its own wording.',
+    tone: 'info'
+  });
+}
+
+function resultWord(result) {
+  return { pass: 'Low risk', review: 'Review required', stop: 'High risk' }[result] || result;
 }
 
 function costSummary(comparison) {

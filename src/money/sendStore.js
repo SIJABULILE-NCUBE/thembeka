@@ -2,7 +2,7 @@
 // Keeps track of sends: ones that are prepared and waiting for approval,
 // and the history of completed sends (saved to data/history.json).
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 
 const historyFile = new URL('../../data/history.json', import.meta.url);
@@ -58,4 +58,10 @@ export function markAsReceived(reference) {
   send.confirmedAt = new Date().toISOString();
   writeFileSync(historyFile, JSON.stringify(history, null, 2));
   return send;
+}
+
+// Used by "Reset demo": removes the history and any prepared sends.
+export function clearHistory() {
+  preparedSends.clear();
+  rmSync(historyFile, { force: true });
 }
