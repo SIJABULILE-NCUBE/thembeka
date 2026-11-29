@@ -144,8 +144,8 @@ All data is fictional. Use the details in PRD section 17.
 **Files**
 
 1. `data/profiles.json`
-   - `tendai`: sender. Name "Tendai Moyo", Zimbabwean passport, number in a realistic format, date of birth 1995, expiry date **2 months from today** (so the demo shows Review), usual send 150000 cents (R1,500), known recipients: `grandma-moyo`.
-   - `grandma-moyo`: recipient. Name "Grandma Moyo", test wallet address placeholder.
+   - `tendai`: sender. Name "Tendai Sibanda", Zimbabwean passport, number in a realistic format, date of birth 1995, expiry date **2 months from today** (so the demo shows Review), usual send 150000 cents (R1,500), known recipients: `grandma-moyo`.
+   - `grandma-moyo`: recipient. Name "Gogo", test wallet address placeholder.
    - `steve`: Malawian trader, used for history examples.
 2. `data/messages.json`: the 1 genuine and 2 scam messages from PRD section 17, each with an `id` and the expected result (`pass` or `stop`).
 3. `data/scamLibrary.json`: 15 to 20 short fictional scam messages. Each item: `id`, `pattern`, `text`. Patterns:
@@ -352,8 +352,8 @@ npm install @tetherto/wdk @tetherto/wdk-wallet-evm
 **Steps**
 
 1. Save each completed send to `data/history.json` (gitignored): date, recipient, amount, result, reference, confirmed.
-2. Recipient view (`/recipient` screen): shows the latest send to Grandma Moyo with a large **Confirm receipt** button that calls `/api/send/confirm`.
-3. Sender's Sent screen checks every 3 seconds and changes to "Grandma Moyo confirmed".
+2. Recipient view (`/recipient` screen): shows the latest send to Gogo with a large **Confirm receipt** button that calls `/api/send/confirm`.
+3. Sender's Sent screen checks every 3 seconds and changes to "Gogo confirmed".
 4. History screen lists sends, newest first.
 5. Polish pass:
    - All text in plain English, no crypto jargon on screen.

@@ -108,7 +108,7 @@ function getMonthsBetween(startDate, endDate) {
 }
 
 // I compare names without caring about capital letters or word order,
-// so "Moyo Tendai" and "tendai moyo" still match.
+// so "Sibanda Tendai" and "tendai sibanda" still match.
 function namesMatch(nameOne, nameTwo) {
   const wordsOne = toSortedWords(nameOne);
   const wordsTwo = toSortedWords(nameTwo);

@@ -1,5 +1,5 @@
 // public/js/screens/recipient.js
-// Gogo Moyo's phone: very large text, one big button, nothing complicated.
+// Gogo's phone: very large text, one big button, nothing complicated.
 // It shows money Tendai sent, and any airtime or electricity he bought her.
 // I check for new items every 3 seconds, so on the demo page it updates live.
 
@@ -32,7 +32,7 @@ async function refresh(screenArea) {
   }
 
   const mine = sends.filter((send) => send.recipientId === 'grandma-moyo');
-  const myOrders = orders.filter((order) => order.forName === 'Gogo Moyo');
+  const myOrders = orders.filter((order) => order.forName === 'Gogo');
 
   // Only redraw when something changed, so a button never jumps under her finger.
   const snapshot = JSON.stringify([mine, myOrders]);
@@ -84,7 +84,7 @@ function draw(screenArea, sends, orders) {
   const nothingYet = !waiting && orders.length === 0 && received.length === 0;
 
   screenArea.innerHTML = `
-    <h1 class="center gogo-hello">Sawubona, Gogo Moyo</h1>
+    <h1 class="center gogo-hello">Sawubona, Gogo</h1>
     <p class="center muted">Everything Tendai sends you appears here.</p>
 
     ${waitingHtml}

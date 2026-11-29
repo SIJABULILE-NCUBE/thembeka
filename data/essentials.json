@@ -152,7 +152,7 @@
     }
   ],
   "savedAccounts": [
-    { "id": "gogo-phone", "label": "Gogo Moyo's phone", "type": "airtime", "countryCode": "zw", "providerId": "econet", "account": "771234567" },
-    { "id": "gogo-meter", "label": "Gogo Moyo's meter", "type": "electricity", "countryCode": "zw", "providerId": "zesa", "account": "04123456789" }
+    { "id": "gogo-phone", "label": "Gogo's phone", "type": "airtime", "countryCode": "zw", "providerId": "econet", "account": "771234567" },
+    { "id": "gogo-meter", "label": "Gogo's meter", "type": "electricity", "countryCode": "zw", "providerId": "zesa", "account": "04123456789" }
   ]
 }

@@ -48,7 +48,7 @@ export async function show(screenArea, state) {
     </button>
     <button class="btn btn-secondary" id="open-converter">Currency converter</button>
     <button class="btn btn-secondary" id="open-history">Transaction history</button>
-    <button class="btn btn-link" id="open-recipient">Open Gogo Moyo's view (demonstration)</button>
+    <button class="btn btn-link" id="open-recipient">Open Gogo's view (demonstration)</button>
   `;
 
   screenArea.querySelector('#start-send').addEventListener('click', () => {

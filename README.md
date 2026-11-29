@@ -111,12 +111,12 @@ These screenshots were taken on a Windows 11 laptop with **Wi-Fi switched off**.
 
 1. Select **Send money home**, then **Check my details**. The demonstration passport expires within two months, so the result is **Review required**.
 2. Select **Submit to Demo Licensed Provider**, then **Continue**.
-3. Select **Compare total cost** for R1,500. Gogo Moyo receives the highest amount through Thembeka.
+3. Select **Compare total cost** for R1,500. Gogo receives the highest amount through Thembeka.
 4. Select **Scam: family member on a new number**, then **Check this message**. The result is **High risk**.
 5. Select **Cancel transfer**, start again, and select **Genuine request: school fees**. The result is **Low risk**.
 6. Select **Approve and send**.
-7. Open the recipient view in a second tab and select **Confirm receipt**. The first tab shows **Gogo Moyo has confirmed receipt**.
-8. Go back to the home screen and select **Buy airtime or electricity**. Choose **Electricity**, keep Gogo Moyo's saved ZESA meter, select **See the cost in USDT**, then **Approve and pay**. The token appears on Tendai's screen and in the recipient view.
+7. Open the recipient view in a second tab and select **Confirm receipt**. The first tab shows **Gogo has confirmed receipt**.
+8. Go back to the home screen and select **Buy airtime or electricity**. Choose **Electricity**, keep Gogo's saved ZESA meter, select **See the cost in USDT**, then **Approve and pay**. The token appears on Tendai's screen and in the recipient view.
 9. Select **Buy something else**, choose **Airtime**, change the country to **Kenya** and type a new number. The result is **Review required**, because Tendai has not paid for this number before.
 10. Go back to the home screen and select **Currency converter**. Type an amount, choose the currencies, and see the value in USDT and in the family's currency.
 

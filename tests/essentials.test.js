@@ -16,12 +16,12 @@ function check(details) {
   return checkEssentials(details, catalogue.savedAccounts, catalogue.usualMaxUsdCents);
 }
 
-test("Gogo Moyo's saved ZESA meter gives Low risk", () => {
+test("Gogo's saved ZESA meter gives Low risk", () => {
   const result = check({ type: 'electricity', country: zimbabwe, account: '04123456789', amountLocal: 10, totalUsdCents: 1020 });
   assert.equal(result.result, 'pass');
 });
 
-test("Gogo Moyo's saved number works with or without the leading 0", () => {
+test("Gogo's saved number works with or without the leading 0", () => {
   const withZero = check({ type: 'airtime', country: zimbabwe, account: '0771234567', amountLocal: 5, totalUsdCents: 513 });
   const withoutZero = check({ type: 'airtime', country: zimbabwe, account: '771234567', amountLocal: 5, totalUsdCents: 513 });
   assert.equal(withZero.result, 'pass');

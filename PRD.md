@@ -57,7 +57,7 @@
 
 Millions of African migrants and cross-border traders send money home through informal channels because formal ones are slow, expensive or hard to access.
 
-When Tendai sends money to Grandma Moyo, an informal carrier takes his cash. The carrier then drives it to her home in a rural area, or hands it to someone else to deliver. Tendai pays for every trip and every pair of hands along the way. The fee is never fixed: it changes from month to month, so he never knows in advance how much it will cost or how much Grandma Moyo will actually receive.
+When Tendai sends money to Gogo, an informal carrier takes his cash. The carrier then drives it to her home in a rural area, or hands it to someone else to deliver. Tendai pays for every trip and every pair of hands along the way. The fee is never fixed: it changes from month to month, so he never knows in advance how much it will cost or how much Gogo will actually receive.
 
 In one documented case, an agent charged a 15% commission and the sender spent almost R1,000 on airtime checking the money had arrived ([The New Humanitarian](https://www.thenewhumanitarian.org/analysis/2013/02/27/african-migrants-pay-high-prices-send-money-home)). Every extra pair of hands is another chance for the money to go missing, with no receipt and no recourse. Recipients in Malawi describe the same problem: "some were not honest. I was not getting the whole amount" ([The Nation, Malawi](https://mwnation.com/queuing-money-sa/)).
 
@@ -89,7 +89,7 @@ In the app and pitch they are called **informal money carriers and changers**.
 | Persona | Who they are | What they need | What scares them today |
 |---|---|---|---|
 | **Tendai, the sender** (primary) | Zimbabwean, 31, works in a Johannesburg restaurant, sends money home monthly | Cheap, fast, safe transfers; a fixed fee; proof it arrived | Money lost with an informal carrier; scam messages pretending to be family |
-| **Grandma Moyo, the recipient** | Tendai's grandmother, lives in a rural area, basic phone skills | To receive money and confirm it simply | Not knowing if money is coming; being cheated at the exchange |
+| **Gogo, the recipient** | Tendai's grandmother, lives in a rural area, basic phone skills | To receive money and confirm it simply | Not knowing if money is coming; being cheated at the exchange |
 | **Steve, the cross-border trader** (secondary) | Malawian trader buying stock in SA to sell at home | Pay suppliers and move earnings without carrying cash across the border | Theft at the border, bad street rates |
 | **Licensed provider** (partner) | A licensed crypto asset service provider that holds KYC and converts to and from rand | Complete, accurate KYC applications; fewer fraud cases | Incomplete documents, money mule accounts |
 
@@ -157,12 +157,12 @@ The two checks run on the phone with no internet; only the approved send needs a
 
 ### 2-minute demo script
 
-1. **The problem (20 s):** "Every month, Tendai sends money home to Grandma Moyo through an informal carrier. The fee changes every month, and sometimes the money never arrives."
+1. **The problem (20 s):** "Every month, Tendai sends money home to Gogo through an informal carrier. The fee changes every month, and sometimes the money never arrives."
 2. **Wi-Fi off (10 s):** switch Wi-Fi off on screen.
 3. **KYC pre-check (20 s):** Tendai enters his Zimbabwean passport details. Thembeka spots it expires in 2 months and explains what to do.
 4. **Scam caught (30 s):** paste "Hi it's your brother, new number, send R2,000 urgently, don't tell mum." Result: **Stop**, with the reasons in plain language and the closest known scam it matches.
-5. **Genuine send (25 s):** the genuine school fees request. Result: **Pass**. Cost comparison: "Grandma Moyo gets more with Thembeka, and the fee is fixed."
-6. **Wi-Fi on, approve (10 s):** Tendai taps **Approve and send**. USDT arrives; Grandma Moyo selects **Confirm receipt**.
+5. **Genuine send (25 s):** the genuine school fees request. Result: **Pass**. Cost comparison: "Gogo gets more with Thembeka, and the fee is fixed."
+6. **Wi-Fi on, approve (10 s):** Tendai taps **Approve and send**. USDT arrives; Gogo selects **Confirm receipt**.
 7. **Close (5 s):** "Thembeka: money you can trust to arrive."
 
 ---
@@ -178,7 +178,7 @@ Mobile first: every screen is designed for a 360 px wide phone, then widens to a
 | S3 | **Amount and true cost** | Amount in rand, recipient. Comparison table of 4 options with fee, rate markup and what the recipient gets. One-line summary | **Continue** |
 | S4 | **Scam check** | Box to paste the message that asked for money. Result card with risk level, reasons, closest known scam pattern | **Check this message** |
 | S5 | **Review and approve** | Summary: recipient, USDT amount, fee, scam result, KYC status. Review results show a required "I have called the person" tick box | **Approve and send** |
-| S6 | **Sent and confirmed** | Transaction reference, "Waiting for Grandma Moyo", then "Grandma Moyo confirmed" | **Done** |
+| S6 | **Sent and confirmed** | Transaction reference, "Waiting for Gogo", then "Gogo confirmed" | **Done** |
 | S7 | **Recipient view** | Large text: amount received and from whom | **Confirm receipt** |
 | S8 | **History** | List of sends with date, amount, status | Tap to view receipt |
 
@@ -247,7 +247,7 @@ Thembeka does a **pre-check** on the phone. The **licensed provider** does the *
 
 **Acceptance criteria**
 - The "new number, urgent, don't tell mum" demo message returns **Stop**.
-- Grandma Moyo's genuine request returns **Pass**.
+- Gogo's genuine request returns **Pass**.
 - If any AI step fails or times out, the code-only result is shown with a note.
 - Works with Wi-Fi off.
 
@@ -256,7 +256,7 @@ Thembeka does a **pre-check** on the phone. The **licensed provider** does the *
 1. User enters the amount in rand.
 2. App shows what the recipient gets through each option: Thembeka (USDT), a traditional money transfer service, a bank transfer and an informal carrier or street changer.
 3. Each option shows fee, exchange-rate markup and final amount in US dollars. Demo rates are fixed and labelled "Demo rates".
-4. Local AI gives a one-line summary, e.g. "Grandma Moyo gets $8 more with Thembeka this month."
+4. Local AI gives a one-line summary, e.g. "Gogo gets $8 more with Thembeka this month."
 
 **Acceptance criteria**
 - All amounts are calculated in code, never by the AI.
@@ -265,7 +265,7 @@ Thembeka does a **pre-check** on the phone. The **licensed provider** does the *
 ### F5: Recipient confirms
 
 1. After sending, the recipient sees the amount and selects **Confirm receipt**.
-2. The sender sees "Grandma Moyo confirmed" and the send is saved to history.
+2. The sender sees "Gogo confirmed" and the send is saved to history.
 
 ### Approval and send (all features)
 
@@ -483,7 +483,7 @@ The look follows the USDT and Tether colour family: green and teal on clean whit
 +-------------------------------------------------------------------------------------+
           |  (only after approval)                         |  (only after approval)
           v                                                v
-   Licensed provider                                 USDT network (test)  -->  Grandma Moyo's wallet
+   Licensed provider                                 USDT network (test)  -->  Gogo's wallet
    (receives approved KYC, rand conversion)
 ```
 
@@ -528,7 +528,7 @@ thembeka/
       api.js              the API endpoints in section 16
 
   data/
-    profiles.json         Tendai, Grandma Moyo, Steve (fictional)
+    profiles.json         Tendai, Gogo, Steve (fictional)
     messages.json         demo messages: 1 genuine, 2 scams
     scamLibrary.json      15 to 20 fictional known scam messages
     demoRates.json        fixed, labelled demo exchange rates and fees
@@ -591,10 +591,10 @@ thembeka/
 All demo data is fictional.
 
 - **Tendai:** sender, Zimbabwean passport, usual send R1,500 a month.
-- **Grandma Moyo:** recipient, test wallet address.
+- **Gogo:** recipient, test wallet address.
 - **Steve:** Malawian trader, used for the history screen.
 - **Messages:**
-  - Genuine: "Tendai my child, school fees for your cousin are due on Friday. Thank you, Grandma."
+  - Genuine: "Tendai my child, school fees for your cousin are due on Friday. Thank you, Gogo."
   - Scam 1: "Hi it's your brother, new number, send R2,000 urgently, don't tell mum."
   - Scam 2: "Congratulations! You won a phone. Pay R350 delivery fee to claim it today."
 - **Scam library:** 15 to 20 short fictional examples across impersonation, urgency, prizes, fake jobs, loan fees and money mule requests.

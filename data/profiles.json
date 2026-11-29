@@ -2,14 +2,14 @@
   "note": "All people, documents and wallets here are fictional demo data.",
   "tendai": {
     "id": "tendai",
-    "accountName": "Tendai Moyo",
+    "accountName": "Tendai Sibanda",
     "role": "sender",
     "usualSendCents": 150000,
     "knownRecipients": [
       "grandma-moyo"
     ],
     "kycDetails": {
-      "fullName": "Tendai Moyo",
+      "fullName": "Tendai Sibanda",
       "documentType": "passport",
       "issuingCountry": "Zimbabwe",
       "documentNumber": "FN482913",
@@ -21,9 +21,9 @@
   },
   "grandma-moyo": {
     "id": "grandma-moyo",
-    "accountName": "Gogo Moyo",
+    "accountName": "Gogo",
     "role": "recipient",
-    "walletLabel": "Gogo Moyo's wallet",
+    "walletLabel": "Gogo's wallet",
     "walletAddress": "0xDEMO0000000000000000000000000000000GM01",
     "location": "Bulawayo, Zimbabwe"
   },

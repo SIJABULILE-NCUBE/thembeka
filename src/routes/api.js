@@ -387,7 +387,7 @@ function essentialsFallbackText(result) {
   return 'Please correct the points below before you continue.';
 }
 
-// Who the voucher is for, using the saved accounts (for example "Gogo Moyo").
+// Who the voucher is for, using the saved accounts (for example "Gogo").
 function forName(quote) {
   const saved = getCatalogue().savedAccounts.find((item) => item.account.replace(/^0/, '') === quote.account.replace(/^0/, ''));
   if (!saved) {

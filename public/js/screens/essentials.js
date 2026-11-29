@@ -35,7 +35,7 @@ function currentCountry() {
   return catalogue.countries.find((country) => country.code === choice.countryCode);
 }
 
-// Fills in Gogo Moyo's saved number or meter when it matches the choice.
+// Fills in Gogo's saved number or meter when it matches the choice.
 function useSavedAccount() {
   const saved = catalogue.savedAccounts.find((item) => item.type === choice.type && item.countryCode === choice.countryCode);
   choice.account = saved ? saved.account : '';
