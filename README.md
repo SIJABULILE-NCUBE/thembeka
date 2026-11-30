@@ -10,10 +10,6 @@ Built for the **GAIC x Tether Advanced AI Foundations Bootcamp** (November 2026)
 
 The demo page shows **Tendai's phone**, **Gogo's phone** and **Behind the scenes** side by side (on a phone they become tabs). The online version runs the code rules only; the full version runs the AI offline on the device. The first visit after a quiet spell can take up to a minute to load.
 
-## Demo video
-
-- ▶️ [Part 1: Thembeka demo](https://www.loom.com/share/e120dbf0fae94b88ae57d8838888916d)
-- ▶️ [Part 2: Thembeka demo](https://www.loom.com/share/a472a37474ac4a8aa6a54f0c2a3ea2df)
 
 ---
 
